@@ -1,10 +1,10 @@
-// الصق إعدادات مشروعك من Firebase Console > Project settings > Your apps > Web
 export const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  projectId: "YOUR_PROJECT",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyAqSEQzFYhTJahkSr_PgjDo1co9Uu-fLek",
+  authDomain: "cosmetic-noor.firebaseapp.com",
+  projectId: "cosmetic-noor",
+  storageBucket: "cosmetic-noor.firebasestorage.app",
+  messagingSenderId: "207207136429",
+  appId: "1:207207136429:web:3a2f13497c79bb5fd9da24"
 };
-// بريد الإدارة (نفس البريد الذي تنشئه في Authentication، وغيّره أيضاً في ملفي rules)
-export const ADMIN_EMAILS = ["admin@example.com"];
+
+export const ADMIN_EMAILS = ["sajjadnasser1990@gmail.com"];
