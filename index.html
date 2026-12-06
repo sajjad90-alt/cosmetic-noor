@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>كوزمتك نور</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e8368f">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--pink:#e8368f;--blush:#fdf3f2;--blush2:#fbe7e8;--ink:#2b2b2b;--mute:#8a8a8a;--card:#fff;--bg:#fff;--line:#f0e4e4;--clay:#b0605a;--mint:#eaf8fb;--bar:#3b3b3b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -55,6 +58,9 @@ h3{font-size:22px;margin-bottom:12px;font-weight:700}
 .lgw img{max-height:28px;max-width:85%;object-fit:contain}
 .price b.soon{font-size:14px;color:var(--mute);font-weight:500}
 .bl2{width:130px;height:72px;border-radius:12px;object-fit:contain;background:#fff;border:1px solid var(--line);flex:none}
+.dl{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:46px;border:0;border-radius:999px;background:var(--pink);color:#fff;font:inherit;font-weight:700;margin:0 0 12px;cursor:pointer}
+.dl svg{width:22px;height:22px}
+.steps{line-height:1.9;font-size:16px}
 .head{display:flex;justify-content:space-between;align-items:baseline}
 .head a{color:var(--clay);text-decoration:underline;font-size:15px;cursor:pointer}
 .prods{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none}
@@ -165,7 +171,7 @@ function toast(m){var t=document.getElementById("toast");t.textContent=m;t.class
 function waLink(t){var n=CFG.set.wa;return n?"https://wa.me/"+n+(t?"?text="+encodeURIComponent(t):""):""}
 function openWa(){var l=waLink();if(l)window.open(l,"_blank");else toast("أضف رقم الواتساب من لوحة التحكم")}
 var V={
-home:function(){return page(bar()+'<div class="car" id="car">'+CFG.banners.map(function(b){return'<img src="'+src(b.img)+'" alt="">'}).join("")+'</div><div class="dots" id="dots">'+CFG.banners.map(function(b,i){return'<span'+(i?'':' class="on"')+'></span>'}).join("")+'</div>'
+home:function(){return page(dlBtn()+bar()+'<div class="car" id="car">'+CFG.banners.map(function(b){return'<img src="'+src(b.img)+'" alt="">'}).join("")+'</div><div class="dots" id="dots">'+CFG.banners.map(function(b,i){return'<span'+(i?'':' class="on"')+'></span>'}).join("")+'</div>'
 +'<div class="sec mint"><h3>أبرز العلامات التجارية</h3><div class="row">'+CFG.brands.map(function(b){return'<div class="tile" onclick="openL(\'b\',\''+b.id+'\')"><img src="'+src(b.img)+'" alt="'+esc(b.n)+'"></div>'}).join("")+'</div></div>'
 +'<div class="sec blush"><h3>الفئات</h3><div class="row"><div class="cat" onclick="openL(\'new\',0)"><div class="ph"><img src="'+src(CFG.set.newImg||"new")+'" alt=""></div><div class="t">جديد</div></div>'+CFG.cats.map(function(c){return'<div class="cat" onclick="openL(\'c\',\''+c.id+'\')"><div class="ph"><img src="'+src(c.img)+'" alt=""></div><div class="t">'+esc(c.n)+'</div></div>'}).join("")+'</div></div>'
 +'<div class="head" style="margin-top:18px"><h3>أفضل العروض</h3><a onclick="go(\'offers\')">عرض الكل</a></div><div class="prods">'+CFG.products.slice(0,8).map(pcard).join("")+'</div>')},
@@ -200,6 +206,12 @@ function delBan(i){CFG.banners.splice(i,1);render(true)}
 function setImg(k,id,key,u){if(k==="p")P(id).img=u;else if(k==="c")Ct(id).img=u;else if(k==="b")Bd(id)[key]=u;else if(k==="ban")CFG.banners[Number(id)].img=u;else CFG.set.newImg=u}
 async function shrink(f){try{var u=URL.createObjectURL(f),im=new Image();await new Promise(function(r,j){im.onload=r;im.onerror=j;im.src=u});var k=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);return await new Promise(function(r){c.toBlob(function(b){r(b||f)},"image/webp",.8)})}catch(e){return f}}
 async function upl(kind,id,key,el){try{if(!window.FB||!ADM){toast("سجّل دخول الإدارة أولاً");return}toast("جاري رفع الصورة...");var bl=await shrink(el.files[0]),u=await FB.upload(bl);IMGC[u]=URL.createObjectURL(bl);setImg(kind,id,key,u);render(true)}catch(e){toast("تعذّر رفع الصورة")}}
+var DEF=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();DEF=e;if(!stack.length&&cur==="home")render(true)});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+function isApp(){return window.matchMedia&&matchMedia("(display-mode: standalone)").matches||navigator.standalone}
+function dlBtn(){return isApp()?"":'<button class="dl" onclick="installApp()">'+ic('<path d="M12 4v11M7 11l5 5 5-5"/><path d="M5 20h14"/>',22)+'تنزيل التطبيق</button>'}
+function installApp(){if(DEF){var e=DEF;DEF=null;e.prompt();return}push({t:"inst"})}
+V2.inst=function(){var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);return'<div class="back" onclick="back()">› رجوع</div><h3>تنزيل التطبيق</h3><div class="adm steps">'+(ios?'١. افتح هذا الرابط من متصفح Safari.<br>٢. اضغط زر المشاركة أسفل الشاشة.<br>٣. اختر إضافة إلى الشاشة الرئيسية.<br>٤. اضغط إضافة.':'١. اضغط على قائمة المتصفح (⋮) أعلى الشاشة.<br>٢. اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.<br>٣. اضغط تثبيت أو إضافة.')+'<br>يظهر بعدها كأيقونة على شاشة موبايلك مثل أي تطبيق.</div>'};
 function S(k,v){CFG.set[k]=k==="wa"?v.replace(/[^0-9]/g,""):v}
 function PR(id,k,v){var p=P(id);if(p)p[k]=(k==="p"||k==="o")?(Number(v)||0):v}
 function addP(){CFG.products.unshift({id:"p"+Date.now(),n:"منتج جديد",b:"",c:"sk",p:0,o:0,img:"",t:""});render(true)}
